@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+
+<title>For My Snow 💖</title>
+
+<style>
+body{
+margin:0;
+font-family:'Poppins', sans-serif;
+font-weight:300;
+background: linear-gradient(135deg,#ffd1dc,#ffb7c5,#ffe4e1);
+background-size:400% 400%;
+animation:bgMove 10s infinite alternate;
+text-align:center;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+100%{background-position:100% 50%;}
+}
+
+.container{
+max-width:420px;
+margin:auto;
+padding:30px;
+background:rgba(255,255,255,0.3);
+backdrop-filter:blur(10px);
+border-radius:20px;
+margin-top:30px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+.btn{
+display:block;
+width:90%;
+margin:10px auto;
+padding:14px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff7eb3,#ff758c);
+color:white;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+.btn:hover{transform:scale(1.05);}
+
+.super{
+background:linear-gradient(45deg,#ff4d88,#ff1744);
+}
+
+.hidden{display:none;}
+
+.floating{
+position:fixed;
+font-size:20px;
+animation:rise 6s linear infinite;
+}
+@keyframes rise{
+from{transform:translateY(100vh);}
+to{transform:translateY(-10vh);}
+}
+
+/* Game */
+#gameBox{
+width:280px;height:280px;
+border-radius:20px;
+border:2px solid #ff7eb3;
+margin:auto;
+position:relative;
+}
+#target{
+position:absolute;
+font-size:30px;
+cursor:pointer;
+}
+
+footer{
+margin-top:20px;
+font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgmusic" src="bgmusic.mp3" loop></audio>
+
+<div class="container" id="home">
+
+<h2>For My Snow ❄️💖</h2>
+<p id="typewriter"></p>
+<p id="countdown"></p>
+
+<h3>Will you stay with me forever? 💍</h3>
+<button class="btn" onclick="superYes()">YES 💖</button>
+<button class="btn super" onclick="superYes()">SUPER YES 😭💘</button>
+
+<input type="range" min="0" max="1" step="0.01" value="0.5" onchange="setVolume(this.value)">
+
+<button class="btn" onclick="showPage('game')">🎮 Game</button>
+<button class="btn" onclick="showPage('password')">🔐 Secret Letter</button>
+<button class="btn" onclick="showPage('mediaPass')">🎥 Surprise</button>
+<button class="btn" onclick="toggleNight()">🌙 Night Mode</button>
+
+</div>
+
+<!-- GAME -->
+<div id="game" class="hidden container">
+<h3>🎮 Catch My Love 💖</h3>
+<p>Score: <span id="score">0</span></p>
+
+<p>🎁 Make the score of at least 10 to get a gift!</p>
+
+<div id="gameBox">
+<div id="target">💖</div>
+</div>
+
+<!-- REWARD -->
+<div id="reward" class="hidden">
+<h3>🎁 Your Gift 💖</h3>
+<audio controls>
+<source src="gamegift.mp3">
+</audio>
+</div>
+
+<button class="btn" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- PASSWORD -->
+<div id="password" class="hidden container">
+<h3>🔐 Enter Code</h3>
+<p><i>Clue: Our first French Kiss Date 😏💋</i></p>
+<input type="password" id="pass">
+<button class="btn" onclick="checkPass()">Unlock</button>
+<p id="wrong"></p>
+<button class="btn" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- LETTER -->
+<div id="letter" class="hidden container">
+<h3>OMG !!😙 
+Apko date yaad hai hamaree first french kiss ka😘 !!
+Love you sooooooo much mera pyaara sa chota sa cutie pie baccha !! 🥰💝<br> 
+Hayeeeee..... jii 😳
+Hame to vo kiss karne ka ham dono k phela experience k bare me soch k bhi goosebumps aa jata hai jii !!
+Haa bhale ham us same utne acche se apko kiss nai kar paye kyuki hame ata nai tha na ji 😳😁 !!
+Pr jo bhi tha it will be one of the special movements in my life !! 🤭🤗 
+Samjhe na jii !!<br>
+And once again jii I love u sooo sooo soooooooooo much !! 🥰😳💝💋</h3>
+<div id="letterBox"></div>
+<button class="btn" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- MEDIA PASSWORD -->
+<div id="mediaPass" class="hidden container">
+<h3>🔐 Enter Code</h3>
+<p><i>Clue: Our first hug date 🤗</i></p>
+<input type="password" id="mediaInput">
+<button class="btn" onclick="checkMedia()">Unlock</button>
+<p id="mediaWrong"></p>
+<button class="btn" onclick="goHome()">⬅ Back</button>
+</div>
+
+<!-- MEDIA -->
+<div id="media" class="hidden container">
+<h3>Watch this when you miss me 🥺</h3>
+<video width="100%" controls>
+<source src="myvideo.mp4">
+</video>
+
+<h3>🎧 Listen to my heart</h3>
+<audio controls id="voice">
+<source src="myaudio.mp3">
+</audio>
+
+<button class="btn" onclick="goHome()">⬅ Back</button>
+</div>
+
+<footer>
+Made by Your Penguin with Love ❤
+</footer>
+
+<script>
+
+// FLOATING
+setInterval(()=>{
+let items=["💖","❄️","💋"];
+let f=document.createElement("div");
+f.className="floating";
+f.innerHTML=items[Math.floor(Math.random()*items.length)];
+f.style.left=Math.random()*100+"vw";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),6000);
+},500);
+
+// MUSIC
+let music=document.getElementById("bgmusic");
+function setVolume(v){music.volume=v;}
+
+function superYes(){
+music.play().catch(()=>{});
+alert("Now you're mine forever 😌💖");
+}
+
+// TYPE
+let t="You are my forever Snow ❄️ and I am your Penguin 🐧💙";
+let i=0;
+(function type(){
+if(i<t.length){
+document.getElementById("typewriter").innerHTML+=t[i++];
+setTimeout(type,40);
+}
+})();
+
+// COUNTDOWN
+let start=new Date("2025-11-14T10:00:00");
+setInterval(()=>{
+let diff=new Date()-start;
+let d=Math.floor(diff/(1000*60*60*24));
+let h=Math.floor(diff/(1000*60*60)%24);
+let m=Math.floor(diff/(1000*60)%60);
+let s=Math.floor(diff/1000%60);
+document.getElementById("countdown").innerText=
+d+"d "+h+"h "+m+"m "+s+"s 💖";
+},1000);
+
+// NAV
+function showPage(id){
+document.getElementById("home").style.display="none";
+document.querySelectorAll(".container").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+}
+function goHome(){
+document.getElementById("home").style.display="block";
+document.querySelectorAll(".container").forEach(x=>x.classList.add("hidden"));
+}
+
+// GAME
+let score=0;
+let target=document.getElementById("target");
+
+function moveTarget(){
+target.style.top=Math.random()*240+"px";
+target.style.left=Math.random()*240+"px";
+}
+
+target.onclick=()=>{
+score++;
+document.getElementById("score").innerText=score;
+
+if(score>=10){
+document.getElementById("reward").classList.remove("hidden");
+}
+
+moveTarget();
+};
+
+setInterval(moveTarget,900);
+
+// PASSWORD
+function checkPass(){
+if(document.getElementById("pass").value==="171225"){
+showPage("letter");
+}else{
+document.getElementById("wrong").innerText="Are you really my Snow? 😏";
+}
+}
+
+// MEDIA PASSWORD
+function checkMedia(){
+if(document.getElementById("mediaInput").value==="151125"){
+showPage("media");
+}else{
+document.getElementById("mediaWrong").innerText="Wrong 😢";
+}
+}
+
+// NIGHT MODE
+let night=false;
+function toggleNight(){
+night=!night;
+document.body.style.background=night?
+"url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564') center/cover":
+"linear-gradient(135deg,#ffd1dc,#ffb7c5,#ffe4e1)";
+}
+
+</script>
+
+</body>
+</html>
